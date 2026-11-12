@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Monte seu projeto · Piera Design</title>
+<meta name="description" content="Escolha os serviços e veja o investimento do seu projeto com a Piera Design.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --off:#F7F5F2; --beige:#DDD5CF; --sand:#CFC6BE; --taupe:#B7AEA5;
+    --warm:#8D857E; --graphite:#2B2B2B; --black:#111111;
+    --serif:'Cormorant Garamond', Georgia, serif;
+    --sans:'Inter', system-ui, sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--off);color:var(--graphite);font-family:var(--sans);font-weight:300;line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+
+  header{padding:28px 0;border-bottom:1px solid var(--beige)}
+  header .wrap{display:flex;justify-content:space-between;align-items:center}
+  .brand{font-family:var(--serif);font-size:22px;letter-spacing:.04em;color:var(--black);text-decoration:none}
+  .brand i{font-style:italic}
+  .tag{font-size:11px;letter-spacing:.18em;text-transform:uppercase;color:var(--warm)}
+
+  .hero{padding-top:72px;padding-bottom:48px}
+  .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--warm);margin-bottom:18px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(38px,6vw,64px);line-height:1.05;color:var(--black);max-width:780px}
+  h1 em{font-style:italic}
+  .lead{margin-top:20px;max-width:560px;color:var(--warm);font-size:16px}
+
+  .layout{display:grid;grid-template-columns:1fr 360px;gap:56px;align-items:start;padding-bottom:96px}
+  @media (max-width:920px){.layout{grid-template-columns:1fr;gap:32px}}
+
+  .step{padding:40px 0;border-top:1px solid var(--beige)}
+  .step-head{display:flex;gap:16px;align-items:baseline;margin-bottom:8px}
+  .num{font-family:var(--serif);font-style:italic;font-size:20px;color:var(--taupe)}
+  h2{font-family:var(--serif);font-weight:400;font-size:30px;color:var(--black)}
+  .hint{color:var(--warm);font-size:14px;margin-bottom:24px;margin-left:36px}
+
+  .options{display:grid;gap:12px}
+  .options.cols-2{grid-template-columns:repeat(2,1fr)}
+  @media (max-width:600px){.options.cols-2{grid-template-columns:1fr}}
+
+  .opt{position:relative;display:block;cursor:pointer}
+  .opt input{position:absolute;opacity:0;pointer-events:none}
+  .card{border:1px solid var(--beige);background:#fff;padding:20px 22px;transition:border-color .2s, background .2s;display:flex;justify-content:space-between;gap:16px;align-items:flex-start;height:100%}
+  .opt:hover .card{border-color:var(--taupe)}
+  .opt input:checked + .card{border-color:var(--graphite);background:var(--black);color:var(--off)}
+  .opt input:checked + .card .meta,.opt input:checked + .card .price small{color:var(--sand)}
+  .opt input:focus-visible + .card{outline:2px solid var(--taupe);outline-offset:2px}
+  .card .title{font-family:var(--serif);font-size:22px;line-height:1.2}
+  .card .meta{font-size:13px;color:var(--warm);margin-top:6px}
+  .card .price{text-align:right;white-space:nowrap;font-size:15px;font-weight:400}
+  .card .price small{display:block;font-size:11px;color:var(--warm);letter-spacing:.06em}
+  .badge{display:inline-block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;border:1px solid currentColor;padding:2px 8px;margin-left:8px;vertical-align:middle;font-family:var(--sans)}
+  .opt.none .card{background:transparent}
+  .opt.none input:checked + .card{background:var(--beige);color:var(--graphite);border-color:var(--taupe)}
+
+  /* Resumo */
+  aside{position:sticky;top:24px}
+  .summary{background:#fff;border:1px solid var(--beige);padding:32px 28px}
+  .summary h3{font-family:var(--serif);font-weight:400;font-size:26px;color:var(--black);margin-bottom:20px}
+  .lines{list-style:none;font-size:14px;min-height:40px}
+  .lines li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px solid var(--off)}
+  .lines li span:last-child{white-space:nowrap}
+  .lines .empty{color:var(--taupe);font-style:italic;border:0}
+  .totals{margin-top:20px;padding-top:20px;border-top:1px solid var(--beige)}
+  .total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
+  .total .lbl{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--warm)}
+  .total .val{font-family:var(--serif);font-size:30px;color:var(--black)}
+  .note{font-size:12px;color:var(--warm);margin-top:12px}
+  .btn{display:block;width:100%;margin-top:24px;padding:16px;border:0;background:var(--black);color:var(--off);font-family:var(--sans);font-size:12px;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;transition:background .2s;text-align:center;text-decoration:none}
+  .btn:hover{background:var(--graphite)}
+  .btn:disabled{background:var(--taupe);cursor:not-allowed}
+  .btn.ghost{background:transparent;color:var(--black);border:1px solid var(--black)}
+
+  /* Formulário */
+  .fields{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+  @media (max-width:600px){.fields{grid-template-columns:1fr}}
+  .field.full{grid-column:1/-1}
+  .field .lbl{display:block;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--warm);margin-bottom:8px}
+  .field input,.field select{width:100%;padding:14px 16px;border:1px solid var(--beige);background:#fff;font-family:var(--sans);font-size:15px;font-weight:300;color:var(--graphite);border-radius:0;appearance:none}
+  .field select{background-image:linear-gradient(45deg,transparent 50%,var(--warm) 50%),linear-gradient(135deg,var(--warm) 50%,transparent 50%);background-position:calc(100% - 20px) 50%,calc(100% - 15px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+  .field input:focus,.field select:focus{outline:none;border-color:var(--graphite)}
+  .pills{display:flex;flex-wrap:wrap;gap:10px}
+  .pill{position:relative;cursor:pointer}
+  .pill input{position:absolute;opacity:0;pointer-events:none}
+  .pill span{display:inline-block;padding:10px 18px;border:1px solid var(--beige);background:#fff;font-size:14px;transition:all .2s}
+  .pill input:checked + span{background:var(--black);color:var(--off);border-color:var(--black)}
+  .pill input:focus-visible + span{outline:2px solid var(--taupe);outline-offset:2px}
+  .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+  .error{color:#8a3b2e;font-size:13px;margin-top:12px;display:none}
+  .legal{font-size:12px;color:var(--warm);margin-top:16px}
+
+  /* Confirmação */
+  .done{display:none;text-align:center;padding-top:96px;padding-bottom:120px}
+  .done h2{font-size:clamp(34px,5vw,48px);margin:12px 0 16px}
+  .done p{color:var(--warm);max-width:520px;margin:0 auto}
+  .done .btn{max-width:340px;margin:32px auto 0}
+
+  footer{border-top:1px solid var(--beige);padding:28px 0;font-size:12px;color:var(--warm)}
+  footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="brand" href="https://instagram.com/piera.design" target="_blank" rel="noopener">Piera <i>Design</i></a>
+    <span class="tag">Monte seu projeto</span>
+  </div>
+</header>
+
+<main id="calc">
+  <section class="hero wrap">
+    <p class="eyebrow">Orçamento em poucos minutos</p>
+    <h1>A sua marca merece ser vista <em>como você trabalha.</em></h1>
+    <p class="lead">Escolha o que faz sentido para o seu momento. Você vê o investimento na hora e, ao final, nossa equipe continua a conversa com você pelo WhatsApp.</p>
+  </section>
+
+  <div class="wrap layout">
+    <form id="form" novalidate>
+
+      <!-- 1. Redes sociais -->
+      <section class="step">
+        <div class="step-head"><span class="num">01</span><h2>Gestão de redes sociais</h2></div>
+        <p class="hint">Quantos posts por semana combinam com a sua rotina?</p>
+        <div class="options" id="social"></div>
+      </section>
+
+      <!-- 2. Identidade visual -->
+      <section class="step">
+        <div class="step-head"><span class="num">02</span><h2>Identidade visual</h2></div>
+        <p class="hint">A base de tudo: como a sua marca é reconhecida.</p>
+        <div class="options" id="identity"></div>
+      </section>
+
+      <!-- 3. Extras -->
+      <section class="step">
+        <div class="step-head"><span class="num">03</span><h2>Complementos</h2></div>
+        <p class="hint">Opcionais. O valor é definido com você no diagnóstico.</p>
+        <div class="options cols-2" id="extras"></div>
+      </section>
+
+      <!-- 4. Dados -->
+      <section class="step" id="dados">
+        <div class="step-head"><span class="num">04</span><h2>Para quem é o projeto</h2></div>
+        <p class="hint">Só o essencial para nossa equipe preparar o seu diagnóstico.</p>
+
+        <div class="fields">
+          <div class="field">
+            <label class="lbl" for="nome">Nome</label>
+            <input id="nome" name="nome" autocomplete="name" required>
+          </div>
+          <div class="field">
+            <label class="lbl" for="whats">WhatsApp</label>
+            <input id="whats" name="whats" type="tel" inputmode="tel" autocomplete="tel" placeholder="(43) 99999-9999" required>
+          </div>
+          <div class="field">
+            <label class="lbl" for="profissao">Profissão</label>
+            <select id="profissao" name="profissao" required>
+              <option value="">Selecione</option>
+              <option>Médica</option>
+              <option>Dentista</option>
+              <option>Advogada</option>
+              <option>Psicóloga</option>
+              <option>Nutricionista</option>
+              <option>Esteticista ou biomédica</option>
+              <option>Arquiteta</option>
+              <option>Outra profissão</option>
+            </select>
+          </div>
+          <div class="field">
+            <label class="lbl" for="insta">Instagram <span style="text-transform:none;letter-spacing:0">(opcional)</span></label>
+            <input id="insta" name="insta" placeholder="@seuperfil" autocapitalize="off">
+          </div>
+          <div class="field full" id="outraWrap" style="display:none">
+            <label class="lbl" for="outra">Qual a sua profissão?</label>
+            <input id="outra" name="outra">
+          </div>
+          <div class="field full">
+            <span class="lbl">Quando você quer começar?</span>
+            <div class="pills" role="radiogroup">
+              <label class="pill"><input type="radio" name="inicio" value="Ainda este mês" required><span>Ainda este mês</span></label>
+              <label class="pill"><input type="radio" name="inicio" value="No próximo mês"><span>No próximo mês</span></label>
+              <label class="pill"><input type="radio" name="inicio" value="Estou pesquisando"><span>Estou pesquisando</span></label>
+            </div>
+          </div>
+        </div>
+        <div class="hp" aria-hidden="true"><label>Site <input name="site" tabindex="-1" autocomplete="off"></label></div>
+      </section>
+    </form>
+
+    <aside>
+      <div class="summary">
+        <h3>Seu projeto</h3>
+        <ul class="lines" id="lines"><li class="empty">Escolha ao menos um serviço.</li></ul>
+        <div class="totals">
+          <div class="total"><span class="lbl">Mensal</span><span class="val" id="tMensal">R$ 0</span></div>
+          <div class="total"><span class="lbl">Investimento único</span><span class="val" id="tUnico">R$ 0</span></div>
+          <p class="note" id="consulta" style="display:none">Complementos com valor definido no diagnóstico.</p>
+        </div>
+        <button class="btn" id="send" type="submit" form="form">Quero este projeto</button>
+        <p class="error" id="err"></p>
+        <p class="legal">Valores de referência. A proposta final é confirmada no diagnóstico com nossa equipe.</p>
+      </div>
+    </aside>
+  </div>
+</main>
+
+<section class="done wrap" id="done" aria-live="polite">
+  <p class="eyebrow">Recebemos o seu projeto</p>
+  <h2>Tudo certo, <em id="doneNome"></em>.</h2>
+  <p>Nossa equipe já está com o seu orçamento. Para agilizar, continue a conversa com a gente pelo WhatsApp: a mensagem já vai pronta.</p>
+  <a class="btn" id="waBtn" href="#" target="_blank" rel="noopener">Continuar no WhatsApp</a>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>Piera Design · Identidade visual e redes sociais</span>
+    <a href="https://instagram.com/piera.design" target="_blank" rel="noopener">@piera.design</a>
+  </div>
+</footer>
+
+<script>
+/* =========================================================
+   CONFIGURAÇÃO  (edite só este bloco)
+   ========================================================= */
+const CONFIG = {
+  // URL do App da Web do Apps Script (termina em /exec)
+  ENDPOINT: 'COLE_AQUI_A_URL_DO_APPS_SCRIPT',
+  WHATSAPP: '5543991110545',
+  PIXEL_ID: '',   // ID do Meta Pixel, quando tiver
+};
+
+// Preços (fonte: proposta comercial vigente)
+const SOCIAL = [
+  { id:'none', title:'Não preciso agora', none:true },
+  { id:'001', title:'Plano 001', meta:'1 post por semana · pautas com apoio assíncrono', price:389 },
+  { id:'002', title:'Plano 002', meta:'2 posts por semana · pautas com apoio assíncrono', price:474 },
+  { id:'003', title:'Plano 003', meta:'3 posts por semana · reunião de pautas', price:634, badge:'Mais escolhido' },
+  { id:'004', title:'Plano 004', meta:'4 posts por semana · reunião de pautas · stories diários', price:1274 },
+];
+const IDENTITY = [
+  { id:'none', title:'Já tenho identidade visual', none:true },
+  { id:'iv', title:'Identidade visual', meta:'Logotipos, paleta, tipografia, moodboard, elementos gráficos e mockups', price:847 },
+  { id:'ivc', title:'Identidade visual completa', meta:'Tudo da anterior + prévia de feed, direção de fotografia, capas de destaques, cartão digital, 3 impressos e análise do perfil', price:1274 },
+];
+const EXTRAS = [
+  { id:'trafego', title:'Gestão de tráfego', meta:'Anúncios no Instagram para atrair novos clientes' },
+  { id:'grafico', title:'Material gráfico avulso', meta:'Peças sob medida, orçadas por projeto' },
+  { id:'logistica', title:'Logística de produção', meta:'Parceiros e organização das produções de conteúdo' },
+];
+/* ========================================================= */
+
+const brl = v => v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',minimumFractionDigits:0,maximumFractionDigits:0});
+const $ = s => document.querySelector(s);
+
+function render(container, list, type, name){
+  $(container).innerHTML = list.map((o,i)=>`
+    <label class="opt ${o.none?'none':''}">
+      <input type="${type}" name="${name}" value="${o.id}" ${type==='radio'&&i===0?'checked':''}>
+      <div class="card">
+        <div><div class="title">${o.title}${o.badge?`<span class="badge">${o.badge}</span>`:''}</div>${o.meta?`<div class="meta">${o.meta}</div>`:''}</div>
+        ${o.none?'':`<div class="price">${o.price?brl(o.price):'Sob consulta'}${o.price&&type==='radio'&&name==='social'?'<small>por mês</small>':o.price?'<small>investimento único</small>':''}</div>`}
+      </div>
+    </label>`).join('');
+}
+render('#social', SOCIAL, 'radio', 'social');
+render('#identity', IDENTITY, 'radio', 'identity');
+render('#extras', EXTRAS, 'checkbox', 'extras');
+
+function state(){
+  const s = SOCIAL.find(o=>o.id===document.querySelector('input[name=social]:checked').value);
+  const iv = IDENTITY.find(o=>o.id===document.querySelector('input[name=identity]:checked').value);
+  const ex = [...document.querySelectorAll('input[name=extras]:checked')].map(i=>EXTRAS.find(o=>o.id===i.value));
+  const mensal = s.none?0:s.price;
+  const unico = iv.none?0:iv.price;
+  return {s, iv, ex, mensal, unico, vazio: s.none && iv.none && ex.length===0};
+}
+
+function update(){
+  const st = state();
+  const lines = [];
+  if(!st.s.none) lines.push([`${st.s.title} · redes sociais`, brl(st.s.price)+'/mês']);
+  if(!st.iv.none) lines.push([st.iv.title, brl(st.iv.price)]);
+  st.ex.forEach(e=>lines.push([e.title,'Sob consulta']));
+  $('#lines').innerHTML = lines.length
+    ? lines.map(l=>`<li><span>${l[0]}</span><span>${l[1]}</span></li>`).join('')
+    : '<li class="empty">Escolha ao menos um serviço.</li>';
+  $('#tMensal').textContent = brl(st.mensal);
+  $('#tUnico').textContent = brl(st.unico);
+  $('#consulta').style.display = st.ex.length?'block':'none';
+}
+document.addEventListener('change', e=>{
+  if(e.target.id==='profissao'){
+    $('#outraWrap').style.display = e.target.value==='Outra profissão'?'block':'none';
+  }
+  update();
+});
+update();
+
+// Máscara simples de telefone
+$('#whats').addEventListener('input', e=>{
+  let d = e.target.value.replace(/\D/g,'').slice(0,11);
+  if(d.length>6) e.target.value = `(${d.slice(0,2)}) ${d.slice(2,d.length-4)}-${d.slice(-4)}`;
+  else if(d.length>2) e.target.value = `(${d.slice(0,2)}) ${d.slice(2)}`;
+  else e.target.value = d;
+});
+
+// UTM e origem
+const qs = new URLSearchParams(location.search);
+const utm = { source: qs.get('utm_source')||'', medium: qs.get('utm_medium')||'', campaign: qs.get('utm_campaign')||'', content: qs.get('utm_content')||'' };
+const metaSrc = /^(facebook|fb|instagram|ig|meta)$/i.test(utm.source);
+const origem = metaSrc && /(paid|cpc|ads|pago)/i.test(utm.medium) ? 'Meta Ads'
+             : metaSrc ? 'Instagram orgânico' : 'Site';
+
+// Meta Pixel (opcional)
+if(CONFIG.PIXEL_ID){
+  !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+  fbq('init', CONFIG.PIXEL_ID); fbq('track','PageView');
+}
+
+function err(msg){ const el=$('#err'); el.textContent=msg; el.style.display=msg?'block':'none'; }
+
+$('#form').addEventListener('submit', async e=>{
+  e.preventDefault(); err('');
+  const st = state();
+  if(st.vazio){ err('Escolha ao menos um serviço.'); window.scrollTo({top:$('#social').offsetTop-120}); return; }
+
+  const f = e.target;
+  const nome = f.nome.value.trim();
+  const whats = f.whats.value.replace(/\D/g,'');
+  let profissao = f.profissao.value;
+  if(profissao==='Outra profissão') profissao = f.outra.value.trim() || profissao;
+  const inicio = (f.querySelector('input[name=inicio]:checked')||{}).value;
+  const instaRaw = f.insta.value.trim().replace(/^@/,'');
+  const insta = instaRaw ? '@'+instaRaw : '';
+
+  if(!nome || whats.length<10 || !f.profissao.value || !inicio){
+    err('Preencha nome, WhatsApp, profissão e quando quer começar.');
+    $('#dados').scrollIntoView({behavior:'smooth'}); return;
+  }
+
+  const servicos = [
+    !st.s.none && `Social media ${st.s.title}`,
+    !st.iv.none && st.iv.title,
+    ...st.ex.map(x=>x.title)
+  ].filter(Boolean);
+
+  const payload = {
+    site: f.site.value, // honeypot
+    nome, whats, insta, profissao, inicio,
+    servicos: servicos.join(' + '),
+    mensal: st.mensal, unico: st.unico,
+    extras: st.ex.map(x=>x.title).join(', '),
+    origem, campanha: utm.campaign ? [utm.campaign, utm.content].filter(Boolean).join(' / ') : 'Calculadora de orçamento',
+  };
+
+  const btn = $('#send'); btn.disabled = true; btn.textContent = 'Enviando';
+  try{
+    const ctrl = new AbortController(); const t = setTimeout(()=>ctrl.abort(), 8000);
+    await fetch(CONFIG.ENDPOINT, { method:'POST', mode:'no-cors', headers:{'Content-Type':'text/plain;charset=utf-8'}, body: JSON.stringify(payload), signal: ctrl.signal });
+    clearTimeout(t);
+  }catch(_){ /* segue para o WhatsApp mesmo assim */ }
+
+  if(window.fbq) fbq('track','Lead',{value: st.mensal || st.unico, currency:'BRL'});
+
+  // Mensagem de WhatsApp (sem travessão)
+  const linhas = [
+    `Olá, sou ${nome.split(' ')[0]}, ${profissao.toLowerCase()}.`,
+    `Montei meu projeto na calculadora da Piera Design:`,
+    ...servicos.map(s=>`• ${s}`),
+    st.mensal ? `Mensal: ${brl(st.mensal)}` : '',
+    st.unico ? `Investimento único: ${brl(st.unico)}` : '',
+    `Quero começar: ${inicio.toLowerCase()}.`,
+    `Podemos conversar?`
+  ].filter(Boolean);
+  $('#waBtn').href = `https://wa.me/${CONFIG.WHATSAPP}?text=${encodeURIComponent(linhas.join('\n'))}`;
+  $('#doneNome').textContent = nome.split(' ')[0];
+  $('#calc').style.display='none'; $('#done').style.display='block';
+  window.scrollTo({top:0});
+});
+</script>
+</body>
+</html>
